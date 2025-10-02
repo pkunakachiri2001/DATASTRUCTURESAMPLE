@@ -1,0 +1,199 @@
+/* Extraordinary Professional Effects - Append to order-styles.css */
+
+/* Glassmorphism Effect for Cards */
+.order-summary-card,
+.delivery-info {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Premium Glow Effects */
+.place-order-btn:hover {
+    box-shadow: var(--shadow-large), var(--glow-primary);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    box-shadow: 0 0 0 3px var(--border-focus), var(--glow-primary);
+}
+
+/* Subtle Particle Effect Background */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255, 159, 0, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255, 159, 0, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Enhanced Micro-animations */
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+}
+
+.loading-shimmer {
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 159, 0, 0.1), 
+        transparent
+    );
+    background-size: 200px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Premium Hover Transformations */
+.section:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-large);
+}
+
+.order-item:hover {
+    background: rgba(255, 159, 0, 0.02);
+    border-radius: 12px;
+    transform: scale(1.01);
+}
+
+/* Success Animation Enhancement */
+@keyframes successPulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+.success-icon {
+    animation: successPulse 2s ease-in-out infinite;
+}
+
+/* Floating Label Effect */
+.form-group {
+    position: relative;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    transform: translateY(-25px) scale(0.85);
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+/* Premium Progress Bar */
+.checkout-progress::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 3px;
+    background: var(--gradient-premium);
+    border-radius: 2px;
+    transform: translateY(-50%);
+    width: 0%;
+    animation: progressFill 3s ease-out;
+}
+
+@keyframes progressFill {
+    to { width: 100%; }
+}
+
+/* Luxury Button Effects */
+.place-order-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.2), 
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.place-order-btn:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Tooltips */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    animation: tooltipFade 0.3s ease;
+}
+
+@keyframes tooltipFade {
+    from { opacity: 0; transform: translateX(-50%) translateY(5px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Gradient Text Effect */
+.premium-text {
+    background: var(--gradient-premium);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Smooth Scroll Enhancement */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus Rings for Accessibility */
+*:focus-visible {
+    outline: 2px solid var(--primary-orange);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* High-end Loading States */
+.processing {
+    position: relative;
+    overflow: hidden;
+}
+
+.processing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-premium);
+    animation: progressSlide 2s ease-in-out infinite;
+}
+
+@keyframes progressSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
